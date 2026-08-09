@@ -1,0 +1,13 @@
+@import "tailwindcss";
+
+* , body {
+  font-family: "Cairo", system-ui;
+  /* font-weight: 700; */
+  font-style: normal;
+ 
+}
+
+body {
+   overflow-y:scroll ;
+   overflow-x:hidden ;
+}

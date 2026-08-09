@@ -1,0 +1,43 @@
+.hero-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgb(57, 57, 57)  1px, transparent 1px),
+    linear-gradient(90deg, rgb(57, 57, 57) 1px, transparent 1px);
+  background-size: 60px 60px;
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 50%, black, transparent);
+  /* z-index: 10000000000000; */
+}
+
+.glow-1 {
+  position: absolute;
+  top: 10%;
+  left: 30%;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, #00d4ff15 0%, transparent 70%);
+  pointer-events: none; 
+  border-radius: 50%;
+}
+
+.glow-2 {
+  position: absolute;
+  bottom: 10%;
+  right: 20%;
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, #7c3aed12 0%, transparent 70%);
+  pointer-events: none;
+  border-radius: 50%;
+}
+
+.glow-3 {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, #facc1521 0%, transparent 70%);
+  pointer-events: none;
+  border-radius: 50%;
+}
