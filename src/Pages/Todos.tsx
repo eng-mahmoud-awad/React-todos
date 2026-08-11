@@ -1,4 +1,4 @@
-import Paginator from "../Components/Paginator"
+// import Paginator from "../Components/Paginator"
 import TodoList from "../Components/TodoList"
 // import TodoSkeleton from "../Components/ui/TodoSkeleton"
 

@@ -1,5 +1,5 @@
 import "./landing.css";
-interface IProps {}
+
 
 const Landing = () => {
   return (
