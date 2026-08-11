@@ -12,7 +12,7 @@ import { toast } from "react-hot-toast";
 import './TodoList.css'
 import List from "./ui/List";
 import { faker } from '@faker-js/faker';
-import { useForm } from "react-hook-form";
+import { useForm, type SubmitHandler } from "react-hook-form";
 // import { yupResolver } from "@hookform/resolvers/yup";
 // import { todoSchema } from "../validation";
 import Paginator from "./Paginator";
@@ -249,37 +249,26 @@ const onRemoveTodo = async () => {
 //   };
    
 
-  const onSaveChanges = async () => {
-    // console.log("Saving changes for todo:", todoToEdit);
-    // e.preventDefault();
-    setIsUpdating(true);
-    const { title, description } = todoToEdit;
-    try { 
-        const {status} = await api.put(`/todos/${todoToEdit.documentId}`, {data : { title, description }}, {
-            headers: {
-                Authorization: `Bearer ${userData.jwt}`,
-            }
-        });
-        // console.log("Changes saved successfully:", response.data);
-        if(status === 200) {
-            toast.success("Changes saved successfully");
-            setQueryVersion(prev => prev + 1)
-            onCloseEditModal();
-            setTodoToEdit({
-                id : 0,
-                documentId : "",
-                title : "",
-                description : ""
-            })
-        }
-    } catch (error) {
-        console.error("Error saving changes:", error);
-    } finally {
-        setIsUpdating(false);
+  const onSaveChanges: SubmitHandler<TodoFormValues> = async (data) => {
+  setIsUpdating(true);
+  try {
+    const { status } = await api.put(
+      `/todos/${todoToEdit.documentId}`,
+      { data: { title: data.title, description: data.description } },
+      { headers: { Authorization: `Bearer ${userData.jwt}` } }
+    );
+    if (status === 200) {
+      toast.success("Changes saved successfully");
+      setQueryVersion((prev) => prev + 1);
+      onCloseEditModal();
+      setTodoToEdit({ id: 0, documentId: "", title: "", description: "" });
     }
-    // console.log("Saving changes for todo:", todoToEdit);
-    onCloseEditModal();
+  } catch (error) {
+    console.error("Error saving changes:", error);
+  } finally {
+    setIsUpdating(false);
   }
+};
 
 
     const { data, isLoading } = useAuthenticatedQuery({

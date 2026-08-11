@@ -33,44 +33,41 @@ const Signup = () => {
     handleSubmit,
     formState: { errors },
   } = useForm<IFormInput>({ resolver: yupResolver(registerSchema) });
+
+
   const onSubmit: SubmitHandler<IFormInput> = async (data) => {
-    console.log(data);
-    setIsLoading(true);
-    try{
-      const {status, data: resData} = await api.post("/auth/local/register", {
-        
-        username: data.username,
-        email: data.email,
-        password: data.password,
-      });
-    // console.log(response);
-    if(status === 200){
+  setIsLoading(true);
+  console.log(data)
+  try {
+    // 1. تسجيل الحساب بالبيانات الأساسية فقط
+    const { status, data: resData } = await api.post("/auth/local/register", {
+    username: data.username,
+  email: data.email,
+  password: data.password,
+  firstname: data.firstName,
+  lastname: data.lastName,
+    });
+
+    if (status === 200) {
+      // 2. تحديث الاسم (تأكد أن الأسماء تطابق firstname و lastname كما يطلب الخطأ)
+     
+
       toast.success("Account created successfully");
-      await api.put(
-        `/users/${resData.user.id}`,
-        {
-          firstname: data.firstName,
-          lastname: data.lastName,
-        },
-        {
-          headers: { Authorization: `Bearer ${resData.jwt}` },
-        }
-      );
-    setTimeout(() => {
-        navigate("/login" );
-      } , 1000)
+
+      setTimeout(() => {
+        navigate("/login");
+      }, 1000);
     }
-      
-    
-    } catch (error) {
-      const errorObj =error as AxiosError<IErrorResponse>;
-      console.log(errorObj.response?.data?.error?.message);
-      toast.error(errorObj.response?.data?.error?.message || "An error occurred");
-      
-    } finally {
-      setIsLoading(false);
-    }
-  };
+  } catch (error) {
+    const errorObj = error as AxiosError<IErrorResponse>;
+    console.error(errorObj.response?.data?.error);
+    toast.error(
+      errorObj.response?.data?.error?.message || "An error occurred during sign up"
+    );
+  } finally {
+    setIsLoading(false);
+  }
+};
   console.log(errors);
 
   // Renders 
