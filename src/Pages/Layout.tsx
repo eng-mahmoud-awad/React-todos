@@ -1,7 +1,7 @@
 import { Outlet } from "react-router-dom";
 import Navbar from "../Components/Navbar";
 // import Landing from "../Components/Landing";
-import "../Components/Landing.css";
+import "../Components/landing.css";
 
 const RootLayout = () => {
   return (
