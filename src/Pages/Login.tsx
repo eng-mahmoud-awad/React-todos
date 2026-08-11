@@ -1,4 +1,4 @@
-import { Link, Navigate, useNavigate } from "react-router-dom"
+import { Link } from "react-router-dom"
 import Input from "../Components/ui/Input"
 import Button from "../Components/ui/Button"
 import { LOGIN_FORM } from "../data";
@@ -12,16 +12,14 @@ import type { AxiosError } from "axios";
 import type { IErrorResponse } from "../interfaces";
 import api from "../config/axios.config";
 
-interface IProps {
 
-}
 interface IFormInput {
 
   identifier: string;
   password: string;
 }
 const Login = () => {
-  const navigate = useNavigate();
+  // const navigate = useNavigate();
   const [isLoading, setIsLoading] = useState(false);
     const {
       register,

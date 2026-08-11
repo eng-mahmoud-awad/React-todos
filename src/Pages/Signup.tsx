@@ -14,7 +14,7 @@ import type { IErrorResponse } from "../interfaces";
 import { REGISTER_FORM } from "../data";
 import { Link, useNavigate } from "react-router-dom";
 
-interface IProps {}
+
 
 interface IFormInput {
   firstName: string;
@@ -50,7 +50,7 @@ const Signup = () => {
 
     if (status === 200) {
       // 2. تحديث الاسم (تأكد أن الأسماء تطابق firstname و lastname كما يطلب الخطأ)
-     
+     console.log(resData)
 
       toast.success("Account created successfully");
 
